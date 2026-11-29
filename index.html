@@ -127,7 +127,7 @@ body.torch .tier.hot{border-color:rgba(62,240,160,.5);box-shadow:0 0 0 1px rgba(
 <body>
 <div class="aurora" aria-hidden="true"></div>
 <header class="top"><div class="in">
-  <a class="brand" href="#top"><img src="ring.png" alt="">ODDSENGINE <small>DOCS</small></a>
+  <a class="brand" href="#top"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path d="M44.5 15.2A20 20 0 1 0 49 19.6" fill="none" stroke="#22f08a" stroke-width="9"/></svg>ODDSENGINE <small>DOCS</small></a>
   <span class="sp"></span>
   <a class="pill hide-s" href="https://oddsengine.live">Website</a>
   <a class="pill blue" href="https://public.oddsengine.live">Open app</a>
@@ -160,6 +160,12 @@ body.torch .tier.hot{border-color:rgba(62,240,160,.5);box-shadow:0 0 0 1px rgba(
   <a href="#ye-follow" data-feature="engine" hidden>Follow, files, videos</a>
   <a href="#ye-shop" data-feature="shop" hidden>Shop</a>
   <a href="#ye-groups" data-feature="group_scan" hidden>Groups and Shield</a>
+  <h4 data-feature="clips" hidden>CREATE</h4>
+  <a href="#clips" data-feature="clips" hidden>Clips</a>
+  <a href="#kit" data-feature="launchkit" hidden>Launch Kit</a>
+  <a href="#motion" data-feature="motion" hidden>Motion</a>
+  <a href="#ye-3d" data-feature="ai3d" hidden>3D models</a>
+  <a href="#pins" data-feature="pins" hidden>Pin Studio</a>
   <h4>MORE</h4>
   <a href="#next">Updates</a>
   <a href="#faq">FAQ</a>
@@ -334,6 +340,9 @@ Honest odds · 77%
     </ol>
     <div data-feature="x402usdc" hidden><p><b>Pay in USDC.</b> Agents can pay in USDC on Base. Any agent built with a standard x402 library works without changes.</p></div>
     <p><b>Pay in $ODDS.</b> Agents can also pay directly in $ODDS on Robinhood Chain.</p>
+    <div data-feature="x402scan" hidden><p><b>Token scan per call.</b> <code style="word-break:break-all">https://api.oddsengine.live/v1/x402/scan?q=</code> plus a contract address or $TICKER. The full scan as JSON: bundles, launch block buys, clusters, dev wallet, funder network, locks. Listed on x402scan.</p></div>
+    <div data-feature="x402check" hidden><p><b>Check before sign or pay.</b> <code style="word-break:break-all">https://api.oddsengine.live/v1/x402/check</code> with <code>to</code> (the address the agent is about to pay) and/or <code>raw</code> (what the wallet asks to sign). Optional: <code>allow</code> (approved payees) and <code>cap_usd</code> (limit per payment). Back comes DO NOT SIGN, CAREFUL or LOOKS NORMAL with the reasons. EVM chains and Solana.</p></div>
+    <p>All paid endpoints with their price: <code style="word-break:break-all">https://api.oddsengine.live/v1/x402/resources</code>.</p>
     <p>Building an agent? Code for JavaScript and Python is in the <a href="https://engine.oddsengine.live/docs.html#x402" target="_blank" rel="noopener">developer docs</a>. The endpoint is <code style="word-break:break-all">https://api.oddsengine.live/v1/chat/completions</code>.</p>
   </section>
 
@@ -453,9 +462,113 @@ Honest odds · 77%
     </ul>
   </section>
 
+  <section id="clips" data-feature="clips" hidden>
+    <h2><span class="n">CR</span>Clips: long video in, short clips out</h2>
+    <p>Send Your Engine a long video, a stream, a podcast or a Space recording and say how many clips you want ("3 clips"). It watches the whole thing, finds the best moments and cuts them into ready to post clips with captions burned in.</p>
+    <ol>
+      <li><b>Send the video.</b> Upload it in the app or in Telegram, or send a link (a direct video file, Dropbox or Google Drive).</li>
+      <li><b>See the price.</b> Before anything starts you get the exact price for that video. Nothing is charged at this point.</li>
+      <li><b>Say yes.</b> The clips land in your gallery and, if you started in Telegram, in the chat.</li>
+    </ol>
+    <h3>How it picks the moments</h3>
+    <ul>
+      <li><b>What is said:</b> the full video gets transcribed with timestamps, and an AI model reads it for the strongest hooks, punchlines and takeaways.</li>
+      <li><b>What you hear:</b> the engine measures the sound and finds the peaks where it gets loud, like laughs, cheers or a crowd going off.</li>
+      <li><b>What you see:</b> it finds the scene cuts, so a clip does not start or end in the middle of a shot.</li>
+      <li><b>A score for every clip:</b> each clip comes with a score and one line on why it was picked. The best ones come first.</li>
+    </ul>
+    <p>Videos with almost no talking, like gameplay or a live set, still work: then the sound and the scene cuts decide.</p>
+    <h3>Formats</h3>
+    <ul>
+      <li>15, 30 or 60 seconds per clip, up to 20 clips per video.</li>
+      <li>Vertical for TikTok, Reels and Shorts (filled, or the full picture on a blurred background), square or landscape.</li>
+      <li>Videos up to 120 minutes.</li>
+    </ul>
+    <h3>What it costs</h3>
+    <p>A base price per video, plus a small amount per minute of video, plus a price per finished clip. The exact total is shown before you start. You only pay for clips that were actually finished. Holders of 1M $ODDS get 10% off, from 10M it is 25%, and linked wallets count together.</p>
+  </section>
+
+  <section id="kit" data-feature="launchkit" hidden>
+    <h2><span class="n">CR</span>Launch Kit</h2>
+    <p>Everything a new project needs on day one, from one message: "make me a launch kit for $NAME, a cat on the moon".</p>
+    <ul>
+      <li>4 logo options, a profile picture and an X banner in the right size</li>
+      <li>3 launch posts with pictures, plus the texts: bio, tagline and announcement</li>
+      <li>A short voice intro</li>
+      <li>Optional: a 3D mascot that moves</li>
+    </ul>
+    <p>The price is shown before it starts. Everything lands in your gallery and as one ZIP to download. If a part fails, that part is refunded.</p>
+  </section>
+
+  <section id="motion" data-feature="motion" hidden>
+    <h2><span class="n">CR</span>Motion: animations for your website</h2>
+    <p>Describe your project or send a picture, and you get website animations that are ready to paste in.</p>
+    <ul>
+      <li><b>Hero:</b> a looping background video for the top of your page, for desktop and phone.</li>
+      <li><b>Scroll:</b> a video that plays as the visitor scrolls.</li>
+      <li><b>Logo:</b> your logo building itself up.</li>
+      <li><b>Product and ambient:</b> a product turning in place, or a calm loop for the background.</li>
+    </ul>
+    <p>You get MP4, WebM and a still image for every animation, plus the code to paste into your site. The price is shown before it starts.</p>
+  </section>
+
+  <section id="ye-3d" data-feature="ai3d" hidden>
+    <h2><span class="n">CR</span>3D models that move</h2>
+    <p>From a text or a photo to a textured 3D model. Ask for moves ("let it dance and wave") and it gets a skeleton and the animations, or describe your own move in words.</p>
+    <ul>
+      <li>One model, top quality, with real materials.</li>
+      <li>Up to 5 moves per model, picked from a library or made from your own words.</li>
+      <li>You see the model turning in the chat and can download it for games, websites or 3D apps.</li>
+      <li>Teach a model you already have new moves later: tap "Teach it new moves" under your model, or tell the bot which moves. You only pay the rig and the moves, not a new model.</li>
+      <li>Every move comes as its own GLB file.</li>
+    </ul>
+    <p>The price is shown before it starts, and every part that fails is refunded.</p>
+  </section>
+
+  <section id="pins" data-feature="pins" hidden>
+    <h2><span class="n">CR</span>Pin Studio: Pinterest on autopilot</h2>
+    <p>Pinterest works like a search engine with pictures. People search for ideas, recipes and things to buy, see a pin and click through to the page behind it. A good pin keeps bringing visitors for months. Pin Studio makes those pins for you, so people find your shop, your blog or your link.</p>
+    <h3>Your first pins in 3 steps</h3>
+    <ol>
+      <li><b>Send a photo of your product</b> (or a link to it) in Telegram or the app.</li>
+      <li><b>Write what you want</b>, for example: "5 pins for my shop, in my kitchen, for Christmas" and your link.</li>
+      <li><b>Say yes to the price.</b> You get the pins as pictures, a title, description and search words for each, and one file that uploads all of them to Pinterest at once.</li>
+    </ol>
+    <p>Lost? Type <b>/pins</b> in the bot and you get this guide with buttons.</p>
+    <h3>Always the same kitchen</h3>
+    <p>Send a photo of your kitchen (or any room) and write "this is my kitchen, always use it". From then on your product shows up in exactly that room on every pin and video. No photo of your own? Make pins once with a setting you like and tap "Keep room of pin 2" under the one you want.</p>
+    <h3>Seasons, all year</h3>
+    <p>Your Engine knows what is coming: Christmas, New Year, Valentine's Day, Easter, Mother's Day, BBQ season, back to school, Halloween. It starts about 45 days early, because people on Pinterest plan ahead. Pumpkin soup in autumn, cookies before Christmas, salads and BBQ in summer.</p>
+    <h3>Autopilot</h3>
+    <ol>
+      <li>Add your products or recipes once: a photo, a link, done.</li>
+      <li>Pick how many pins a day (1 to 3) and your weekly budget.</li>
+      <li>Every week Your Engine makes fresh pins for the season, and every morning the pin of the day comes to Telegram with a "Post on Pinterest" button that opens Pinterest already filled in. One tap.</li>
+    </ol>
+    <p>Always new pins, never the same pin again and again. Pinterest likes fresh pins and pushes spam down, and your strong old pins come back by themselves every season. The autopilot never spends more than your weekly budget, and you can stop it anytime.</p>
+    <h3>What it costs</h3>
+    <ul>
+      <li>Pins with your photo or a new background: $0.10 per pin.</li>
+      <li>Pins with your product placed into a scene or your kitchen: $0.30 per pin.</li>
+      <li>The price is shown before anything starts, and you only pay for pins that were finished.</li>
+    </ul>
+    <h3>Good to know</h3>
+    <ul>
+      <li><b>Amazon links:</b> Amazon does not allow changing its own product photos for affiliate posts. Use your own photo of the product, then everything works. Add your Pinterest profile as a site in your Amazon Associates account.</li>
+      <li><b>Affiliate links:</b> say it is an affiliate link and every description says so, like Pinterest asks.</li>
+      <li><b>AI pictures are labeled:</b> pins with a new background or scene carry the official AI mark, Pinterest may show an "AI modified" label on them. Pins from your own photo are your photo.</li>
+      <li><b>Videos:</b> after your pins, say "make a video of pin 1".</li>
+    </ul>
+  </section>
+
   <section id="next">
     <h2><span class="n">11</span>Updates</h2>
     <p>Every update below is already running inside the engine. It appears here the moment it is switched on for holders.</p>
+
+    <div data-feature="clips" hidden>
+    <h3>Clips: long video in, short clips out</h3>
+    <p>Send Your Engine a long video and get the best moments back as short clips with captions, ready for TikTok, Reels and Shorts. It reads what is said, hears where it gets loud and sees the scene cuts, and every clip comes with a score. <a href="#clips">How it works</a>.</p>
+    </div>
 
     <div data-feature="shop" hidden>
     <h3>Shop: spend your crypto by text</h3>
@@ -642,7 +755,6 @@ Honest odds · 77%
     if(document.body.classList.contains('torch')) return;
     document.body.classList.add('torch');
     document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){ l.href=l.getAttribute('href').replace(/(ring|icon-180)\.png$/,'$1-torch.png'); });
-    document.querySelectorAll('.brand img').forEach(function(i){ i.src='ring-torch.png'; });
   }
   if(/[?&]torch=1/.test(location.search)) document.addEventListener('DOMContentLoaded',torchAn);
   function usd(v){ return '$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:0}); }
