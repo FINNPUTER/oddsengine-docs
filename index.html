@@ -152,6 +152,7 @@ body.torch .tier.hot{border-color:rgba(62,240,160,.5);box-shadow:0 0 0 1px rgba(
   <h4 data-feature="ai" hidden>AI</h4>
   <a href="#ai" data-feature="ai" hidden>460+ AI models</a>
   <a href="#agents" data-feature="x402" hidden>For AI agents</a>
+  <a href="#gpu402" data-feature="x402gpu" hidden>GPUs for agents</a>
   <a href="#burn" data-feature="x402usdc" hidden>Buyback and burn</a>
   <h4 data-feature="engine" hidden>YOUR ENGINE</h4>
   <a href="#ye" data-feature="engine" hidden>What it does</a>
@@ -167,6 +168,8 @@ body.torch .tier.hot{border-color:rgba(62,240,160,.5);box-shadow:0 0 0 1px rgba(
   <a href="#ye-3d" data-feature="ai3d" hidden>3D models</a>
   <a href="#stickers" data-feature="stickers" hidden>Sticker packs</a>
   <a href="#pins" data-feature="pins" hidden>Pin Studio</a>
+  <a href="#channel" data-feature="series" hidden>Agent channel</a>
+  <a href="#merch" data-feature="merch" hidden>Merch Studio</a>
   <h4>MORE</h4>
   <a href="#next">Updates</a>
   <a href="#faq">FAQ</a>
@@ -345,6 +348,18 @@ Honest odds · 77%
     <div data-feature="x402check" hidden><p><b>Check before sign or pay.</b> <code style="word-break:break-all">https://api.oddsengine.live/v1/x402/check</code> with <code>to</code> (the address the agent is about to pay) and/or <code>raw</code> (what the wallet asks to sign). Optional: <code>allow</code> (approved payees) and <code>cap_usd</code> (limit per payment). Back comes DO NOT SIGN, CAREFUL or LOOKS NORMAL with the reasons. EVM chains and Solana.</p></div>
     <p>All paid endpoints with their price: <code style="word-break:break-all">https://api.oddsengine.live/v1/x402/resources</code>.</p>
     <p>Building an agent? Code for JavaScript and Python is in the <a href="https://engine.oddsengine.live/docs.html#x402" target="_blank" rel="noopener">developer docs</a>. The endpoint is <code style="word-break:break-all">https://api.oddsengine.live/v1/chat/completions</code>.</p>
+  </section>
+
+  <section id="gpu402" data-feature="x402gpu" hidden>
+    <h2><span class="n">AI</span>GPUs for agents, no account</h2>
+    <p>An AI agent can rent a GPU by the hour and pay for it on the spot with x402. No sign up, no API key, no card.</p>
+    <ol>
+      <li>The agent asks <code>https://api.oddsengine.live/v1/x402/gpu</code> with the GPU, the setup and the hours. The answer is the price.</li>
+      <li>It pays with x402 (USDC on Base or Solana, or $ODDS) and accepts the terms. It gets the machine link and an access token.</li>
+      <li>With that token it can check the status or stop the machine early. Unused time goes back to its balance.</li>
+    </ol>
+    <p>Every rental gets two receipts on Robinhood Chain: one at the start (what was paid) and one at the end (how long it ran, what went back). Anyone can check them on the explorer, no need to trust us.</p>
+    <p>The hourly price is the same as on the GPU page in Your Engine.</p>
   </section>
 
   <section id="burn" data-feature="x402usdc" hidden>
@@ -573,6 +588,56 @@ Honest odds · 77%
       <li><b>Affiliate links:</b> say it is an affiliate link and every description says so, like Pinterest asks.</li>
       <li><b>AI pictures are labeled:</b> pins with a new background or scene carry the official AI mark, Pinterest may show an "AI modified" label on them. Pins from your own photo are your photo.</li>
       <li><b>Videos:</b> after your pins, say "make a video of pin 1".</li>
+    </ul>
+  </section>
+
+  <section id="channel" data-feature="series" hidden>
+    <h2><span class="n">CR</span>Agent channel: two agents run your Shorts channel</h2>
+    <p>Give Your Engine a topic and two AI agents make short videos about it for you, every day if you want. Same two characters every time, with their own faces and voices.</p>
+    <h3>How the two agents work</h3>
+    <ul>
+      <li><b>The writer</b> writes short scripts: a hook, a few lines back and forth, a punchline. Only from the facts you gave it, it never makes things up.</li>
+      <li><b>The producer</b> scores every script. Weak ones go back for a rewrite, the rest get made.</li>
+      <li><b>The engine</b> builds each clip: picture, voices, subtitles, end card, ready in 9:16 for Shorts, Reels and TikTok.</li>
+    </ul>
+    <h3>Start in 4 steps</h3>
+    <ol>
+      <li>Tell Your Engine what the channel is about and a few facts the agents may use.</li>
+      <li>Describe your two characters, or send an example picture for each (yourself, your mascot or a drawing).</li>
+      <li>Get 3 sample clips. The price is shown before anything starts.</li>
+      <li>Happy? Switch on daily clips, pick how many per day and a daily budget.</li>
+    </ol>
+    <h3>Posting</h3>
+    <p>Every clip comes to your chat first. Nothing goes out without your OK. Connect your Telegram channel and your Instagram (a free professional account) and "post clip 3" sends it to both, on Instagram as a Reel. Or download it and post it anywhere.</p>
+    <h3>What it costs</h3>
+    <ul>
+      <li>About $0.65 per clip with standard voices, about $1.35 with studio voices.</li>
+      <li>Your daily budget is a hard limit. Stop it anytime.</li>
+    </ul>
+  </section>
+
+  <section id="merch" data-feature="merch" hidden>
+    <h2><span class="n">CR</span>Merch Studio: your own shirt shop</h2>
+    <p>Your Engine builds you a shirt shop and fills it with designs. You decide what goes in, the money from every sale goes to you.</p>
+    <h3>How it works</h3>
+    <ol>
+      <li><b>Say what you want to sell:</b> who it is for and what kind of humor, for example "funny shirts for gym people" or "shirts for crypto degens".</li>
+      <li><b>Two agents make designs.</b> One writes the ideas, the other checks them hard and throws out anything with brand names, famous people, famous quotes or anything mean. Every design comes as a sharp print file for white and black shirts, with mockups.</li>
+      <li><b>You approve each design.</b> Only approved designs show up in your shop.</li>
+      <li><b>Your shop is online right away</b> with its own page, cart and checkout.</li>
+    </ol>
+    <h3>To really sell</h3>
+    <ul>
+      <li><b>Printful</b> (free account) prints and ships every order on its own. Nothing to stock, nothing to pack.</li>
+      <li><b>Stripe</b> takes the payments. The money goes straight to you.</li>
+      <li><b>Your seller details</b> (name, address, email) go into the imprint and the shop rules.</li>
+    </ul>
+    <p>Connect Instagram and every new design gets its own Reel with "link in bio".</p>
+    <h3>What it costs</h3>
+    <ul>
+      <li>$0.10 per finished design.</li>
+      <li>OddsEngine keeps 5% of each sale, taken automatically by Stripe.</li>
+      <li>Printful charges you its price for the shirt and shipping when an order comes in. You set your own shirt price, the difference is yours.</li>
     </ul>
   </section>
 
