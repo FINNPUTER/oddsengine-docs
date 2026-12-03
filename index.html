@@ -158,6 +158,7 @@ body.torch .tier.hot{border-color:rgba(62,240,160,.5);box-shadow:0 0 0 1px rgba(
   <a href="#ye" data-feature="engine" hidden>What it does</a>
   <a href="#ye-scan" data-feature="scan" hidden>Token scan</a>
   <a href="#ye-guard" data-feature="guard" hidden>Wallet Guard and alerts</a>
+  <a href="#ye-quantum" data-feature="engine" hidden>Quantum Check</a>
   <a href="#ye-follow" data-feature="engine" hidden>Follow, files, videos</a>
   <a href="#ye-shop" data-feature="shop" hidden>Shop</a>
   <a href="#ye-groups" data-feature="group_scan" hidden>Groups and Shield</a>
@@ -415,6 +416,25 @@ Honest odds · 77%
       <li><b>Exit Coach:</b> checks your positions against your entry and messages you at +50%, 2x, 3x, 6x and 11x, at -30%, -50% and -75%, and when a runner gives back half of its gain. You can set your entry and your own marks. It suggests a plan and never sells for you.</li>
       <li><b>Wallet Tracker:</b> follow any wallet, on EVM chains and Solana: every buy, sell, swap and transfer, sent to Telegram. Up to 10 wallets.</li>
     </ul>
+  </section>
+
+  <section id="ye-quantum" data-feature="engine" hidden>
+    <h2><span class="n">YE</span>Quantum Check</h2>
+    <p>Quantum computers are a real topic, and the fear is loud. The Quantum Check shows the facts for one wallet: is its public key already visible on chain? Only a visible key could ever be a target for a future quantum computer. No computer today can turn a public key into a private key.</p>
+    <p><b>All you need is the public address.</b> Never send your seed phrase or private key to anyone, also not to Your Engine. It never asks for them.</p>
+    <ul>
+      <li><b>In Telegram:</b> write "is this wallet quantum safe?" and paste the address. Works with EVM addresses (0x...), Bitcoin and Solana.</li>
+      <li><b>For agents:</b> <code>GET https://api.oddsengine.live/v1/x402/quantum?address=&lt;wallet&gt;</code>, paid per call with x402, no account and no $ODDS needed. With an API key it is also the MCP tool <code>quantum_check</code>.</li>
+    </ul>
+    <h3>What the result means</h3>
+    <ul>
+      <li><b>EVM (Ethereum, Base, Arbitrum, BNB Chain, Robinhood Chain):</b> the key becomes visible with the first transaction a wallet sends. It is the same key on every EVM chain, so one send exposes it everywhere. A wallet that only ever received is not exposed. Contract wallets like Safe have no key of their own: the check looks at their owners.</li>
+      <li><b>Bitcoin:</b> Taproot addresses (bc1p...) show the key in the address itself. Older addresses (1..., 3..., bc1q...) show it only once coins were spent from them. Coins on an address that never spent stay behind a hash.</li>
+      <li><b>Solana:</b> the address is the public key, for every wallet. That is how Solana works, not a fault of a wallet.</li>
+    </ul>
+    <h3>Bitcoin wallets have many addresses</h3>
+    <p>A Bitcoin wallet makes a new address for every receive and keeps your change on extra addresses. The check reads one address at a time. To check your whole wallet, open the address list in your wallet app (in Sparrow or Electrum the "Addresses" tab, in Ledger Live or Trezor Suite the account's receive addresses) and check the addresses that still hold coins. Only copy addresses. An extended public key (xpub) shows your whole history to whoever gets it, so the check does not take one.</p>
+    <div class="card amber"><p style="margin:0">Exposed is normal: almost every wallet that was ever used is exposed. Bitcoin and Ethereum developers are working on quantum safe signatures, nothing has to be done in a hurry. Facts from chain data, not financial advice.</p></div>
   </section>
 
   <section id="ye-follow" data-feature="engine" hidden>
@@ -773,6 +793,7 @@ Honest odds · 77%
     <details data-feature="ai" hidden><summary>Do I need $ODDS for the AI models?</summary><p>You pay for the AI models with $ODDS: top up once, then every message is taken from your balance in dollars. Holding more $ODDS lowers your fee.</p></details>
     <details data-feature="x402usdc" hidden><summary>Does OddsEngine burn $ODDS?</summary><p>Yes. When AI agents pay in USDC, our margin buys $ODDS and half of every buy is burned. Every buy and burn is listed with its transaction on <a href="https://public.oddsengine.live/burn" target="_blank" rel="noopener">public.oddsengine.live/burn</a>.</p></details>
     <details><summary>Do I need $ODDS to use the app?</summary><p>No. Without $ODDS you see one free call a day, every result and the full record. $ODDS unlocks every call live.</p></details>
+    <details data-feature="engine" hidden><summary>Do I need $ODDS for a token scan or the Quantum Check?</summary><p>No. In Telegram you get a few free messages to try Your Engine, after that every scan or check is paid from your balance in dollars (top up with crypto or Telegram Stars). AI agents pay per call with x402 in USDC, no account and no $ODDS. Only the MCP connection for your own AI apps asks you to hold $ODDS.</p></details>
     <details><summary>Is $ODDS an investment?</summary><p>No. It is a key to a product. $ODDS is paired with $TORCH and has a 3% buy tax, set at launch: 1.05% of every buy goes to holders, paid out by the Torch contract based on how much and how long you hold, and claimed in the Torch terminal. 1.05% goes to the creator, 0.9% to Torch. OddsEngine itself pays nothing out, there is no staking, and nobody can promise you anything about the price.</p></details>
     <details><summary>Why Robinhood Chain?</summary><p>It is where we launch, through Torch. And it is EVM, so the same wallet holds your $ODDS and trades on Polymarket.</p></details>
     <details><summary>Can I use Phantom?</summary><p>Phantom can sign in, but it does not show Robinhood Chain balances. MetaMask or Rabby are the easier choice.</p></details>
